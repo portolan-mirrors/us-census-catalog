@@ -335,6 +335,33 @@ places that publish a CV, measured: `pct_commute_transit` 74.0%,
 - Spot-checked against data.census.gov: Los Angeles city population 3,857,263
   and median home value $921,200; New York city population 8,483,844.
 
+## The geometry layer: `us-census-tiger`
+
+The authoritative boundaries for these GEOIDs come from the other US Census
+catalog in the Portolan registry,
+[`us-census-tiger`](https://parquetry.geomermaids.com/census/catalog/catalog.json)
+(geomermaids). This geography's counterpart there is
+[`tiger-2026-substategeo/place`](https://parquetry.geomermaids.com/census/catalog/tiger-2026-substategeo/place/collection.json):
+TIGER/Line 2026, columns unchanged, NAD83 (EPSG:4269). Join its `GEOID` to
+`geoid` here.
+
+**32,612** rows here, **32,642** rows there. This is the one geography whose
+GEOID sets differ **in both directions**: **26** here are not there and **56**
+there are not here (measured 2026-12-01, DuckDB 1.4.1). The vintages are two
+years apart, and places are created, renamed, renumbered and retired
+continuously. Five of the 26 are military CDPs renamed and recoded in between,
+with both codes read from the two files: Fort Rucker `0127640` → Fort Novosel
+`0127604`, Fort Hood `4826736` → Fort Cavazos `4826666`, and three more. So
+neither join is total. Check for unmatched rows, and do not read a place GEOID
+as stable across vintages.
+
+Go to TIGER for boundaries and for area measurement. The geometry here is
+cartographic — shoreline-clipped, simplified, EPSG:4326 — and the two give
+different answers near a coast. The catalog guide's [geometry-layer
+section](../AGENTS.md#the-geometry-layer-us-census-tiger) compares the row
+counts and GEOID sets at each geography, and against that catalog's own lean
+ACS tables.
+
 ## Where to look next
 
 - Per-collection schemas, NULL stories and 4–5 tested recipes each:

@@ -269,6 +269,32 @@ geography than tracts; they are a far more *variable* one.
   The tiles carry no `*_moe` columns; they do carry `*_cv`. Statistics come
   from the GeoParquet, always.
 
+## The geometry layer: `us-census-tiger`
+
+The authoritative boundaries for these GEOIDs come from the other US Census
+catalog in the Portolan registry,
+[`us-census-tiger`](https://parquetry.geomermaids.com/census/catalog/catalog.json)
+(geomermaids). This geography's counterpart there is
+[`tiger-2026-nationgeo/zcta520`](https://parquetry.geomermaids.com/census/catalog/tiger-2026-nationgeo/zcta520/collection.json):
+TIGER/Line 2026, columns unchanged, NAD83 (EPSG:4269). Join its `GEOID20` to
+`geoid` here.
+
+**33,791** rows here, **33,791** rows there. The two GEOID sets are
+**identical**: no GEOID sits on one side only (measured 2026-12-01, DuckDB
+1.4.1). Both hold the 2020 ZCTAs. This catalog uses GENZ2020, the only
+cartographic ZCTA edition, and TIGER 2026 still republishes the 2020 vintage,
+so the sets agree exactly. That catalog's own ACS ZCTA table has **33,772**.
+The 19 it drops are Puerto Rico and island-area ZCTAs plus `11717` and
+`11798`, and all 19 have a NULL `population` here too, so none of them is a
+missing estimate.
+
+Go to TIGER for boundaries and for area measurement. The geometry here is
+cartographic — shoreline-clipped, simplified, EPSG:4326 — and the two give
+different answers near a coast. The catalog guide's [geometry-layer
+section](../AGENTS.md#the-geometry-layer-us-census-tiger) compares the row
+counts and GEOID sets at each geography, and against that catalog's own lean
+ACS tables.
+
 ## Where to look next
 
 - Per-collection schemas, NULL stories and 4–5 tested recipes each:

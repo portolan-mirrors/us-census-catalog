@@ -18,6 +18,26 @@ MOE math, and the quirks that produce silently wrong answers. Each geography
 is a sub-catalog with its own AGENTS.md, and each collection has one too,
 with tested queries and a README.md documenting every column.
 
+## Scope: this is the statistics layer
+
+Boundaries are published by the other US Census catalog in the Portolan
+registry, `us-census-tiger`
+(https://parquetry.geomermaids.com/census/catalog/catalog.json): TIGER/Line
+2026 layer by layer, columns unchanged, NAD83. Go there for geometry, for
+area measurement and for the many census layers absent here (county
+subdivisions, CBSAs, state legislative and school districts, tribal
+geographies, LODES). Stay here for curated indicators with their margins of
+error, the 2015–2024 trends and the rel2020 crosswalks.
+
+A collection whose geography has a counterpart there points at it from its
+STAC document, with `rel: related`. Join that layer's `GEOID` — or `GEOID20` for ZCTAs, urban
+areas and blocks — to `geoid` here. AGENTS.md states the measured row count
+and GEOID differences geography by geography. Two to know: states, counties,
+ZCTAs and urban areas have identical GEOID sets in both catalogs, and the
+congressional districts here are Congress 119 while TIGER's `cd120` is
+Congress 120. The GEOIDs match anyway, so that join is wrong without saying
+so.
+
 ## Shape: seven geographies, five themes
 
 Every ACS geography is a sub-catalog of themed collections, and the themes are

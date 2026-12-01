@@ -149,6 +149,30 @@ against **0.202** at block group, and 1.5% of tract medians are over the 0.40
   and z6–z12 are the tracts themselves. The tiles carry no `*_moe` columns.
   Statistics come from the GeoParquet, always.
 
+## The geometry layer: `us-census-tiger`
+
+The authoritative boundaries for these GEOIDs come from the other US Census
+catalog in the Portolan registry,
+[`us-census-tiger`](https://parquetry.geomermaids.com/census/catalog/catalog.json)
+(geomermaids). This geography's counterpart there is
+[`tiger-2026-substategeo/tract`](https://parquetry.geomermaids.com/census/catalog/tiger-2026-substategeo/tract/collection.json):
+TIGER/Line 2026, columns unchanged, NAD83 (EPSG:4269). Join its `GEOID` to
+`geoid` here.
+
+**85,184** rows here, **85,529** rows there. Each GEOID here is also there,
+and **345** are there and not here (measured 2026-12-01, DuckDB 1.4.1). Of
+those, 344 are **water tracts** with a `TRACTCE` of `99xx`, which the
+cartographic boundary files omit. The remaining one is `12057980100` in
+Hillsborough County, Florida (`ALAND` 507,364 m², `AWATER` 16,127,412 m²). So
+the join never loses a row here, while a join the other way drops those 345.
+
+Go to TIGER for boundaries and for area measurement. The geometry here is
+cartographic — shoreline-clipped, simplified, EPSG:4326 — and the two give
+different answers near a coast. The catalog guide's [geometry-layer
+section](../AGENTS.md#the-geometry-layer-us-census-tiger) compares the row
+counts and GEOID sets at each geography, and against that catalog's own lean
+ACS tables.
+
 ## Where to look next
 
 - Per-collection schemas, NULL stories and 4–5 tested recipes each:

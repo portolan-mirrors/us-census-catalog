@@ -105,6 +105,16 @@ Connecticut needs a crosswalk in those coarse bands. The 2020 block GEOIDs carry
 - [`block-groups/`](../block-groups/catalog.json) — ACS indicators at the finest geography the Bureau publishes income and housing data for. A block's block group is `substr(geoid, 1, 12)`.
 - [`tracts/`](../tracts/catalog.json), [`counties/`](../counties/AGENTS.md), [`states/`](../states/AGENTS.md) — coarser ACS geographies, all joinable by GEOID prefix. Each coarse geography is a group of five themed collections plus a wide all-indicator table ([`counties`](../counties/counties/collection.json), [`states`](../states/states/collection.json)).
 
+## The geometry layer: `us-census-tiger`
+
+TIGER/Line itself is published by the other US Census catalog in the Portolan registry, [`us-census-tiger`](https://parquetry.geomermaids.com/census/catalog/catalog.json) (geomermaids). This geography's counterpart there is [`tiger-2020-block/tabblock20`](https://parquetry.geomermaids.com/census/catalog/tiger-2020-block/tabblock20/collection.json): the same 2020 tabulation blocks, TIGER's columns unchanged, NAD83 (EPSG:4269), one file per state keyed by postal code rather than by FIPS. Join its `GEOID20` to `geoid` here.
+
+Row counts match at **8,174,955**, and both report the national total 334,735,155 — their collection description states it, and this collection's own build notes in the repository state ours. The GEOID sets were compared for the District of Columbia, the cheapest partition to read in full: **6,012 rows each, nothing on either side only** (measured 2026-12-01, DuckDB 1.4.1). The other 51 partitions were not compared.
+
+There and not here: `tabblock20-h3`, the same counts on H3 cells, and the LODES 2024 jobs tables keyed on these same block GEOIDs. Here and not there: the full P.L. 94-171 column set of this collection, and the PMTiles pyramid that steps up to tracts and counties.
+
+The catalog guide's [geometry-layer section](../AGENTS.md#the-geometry-layer-us-census-tiger) compares the row counts and GEOID sets at each geography.
+
 ## Example queries
 
 Every query here was run against the published URLs with DuckDB 1.4.1

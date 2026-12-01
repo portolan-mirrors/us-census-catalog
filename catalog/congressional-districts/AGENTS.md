@@ -260,6 +260,37 @@ data at all — 4 states and 4 delegate districts — not suppression.)
   The tiles carry `*_cv` columns and no `*_moe` columns. Statistics come from
   the GeoParquet, always.
 
+## The geometry layer: `us-census-tiger`
+
+The authoritative boundaries for these GEOIDs come from the other US Census
+catalog in the Portolan registry,
+[`us-census-tiger`](https://parquetry.geomermaids.com/census/catalog/catalog.json)
+(geomermaids). This geography's counterpart there is
+[`tiger-2026-legislative/cd120`](https://parquetry.geomermaids.com/census/catalog/tiger-2026-legislative/cd120/collection.json):
+TIGER/Line 2026, columns unchanged, NAD83 (EPSG:4269). Join its `GEOID` to
+`geoid` here.
+
+**441** rows here, **444** rows there. Each GEOID here is also there, and the
+**3** extra TIGER rows are `09ZZ`, `17ZZ` and `33ZZ`, named "Congressional
+Districts not defined", each with `ALAND = 0` (measured 2026-12-01, DuckDB
+1.4.1).
+
+**These are different Congresses, and the join does not say so.** This
+catalog publishes Congress 119 (`cb_2024_us_cd119_500k`); `cd120` publishes
+Congress 120 (`CDSESSN = '120'`, read from the file). A GEOID is a state FIPS
+code plus a district number. So the GEOID sets agree exactly and the
+join succeeds, returning a boundary from a later redistricting for any state
+that redistricted in between. Do not map these estimates on `cd120` geometry.
+Neither catalog can detect the mismatch, because it lies in what the GEOID
+means rather than in whether it matches.
+
+Go to TIGER for boundaries and for area measurement. The geometry here is
+cartographic — shoreline-clipped, simplified, EPSG:4326 — and the two give
+different answers near a coast. The catalog guide's [geometry-layer
+section](../AGENTS.md#the-geometry-layer-us-census-tiger) compares the row
+counts and GEOID sets at each geography, and against that catalog's own lean
+ACS tables.
+
 ## Where to look next
 
 - Per-collection schemas, NULL stories and 4–5 tested recipes each:
