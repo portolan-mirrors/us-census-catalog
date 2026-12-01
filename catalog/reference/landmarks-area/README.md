@@ -46,7 +46,7 @@ This is a mirror — [data.census.gov](https://data.census.gov/) is authoritativ
 | ./styles/default.json | 1.8 KB | 12203be46520... |
 | ./styles/kind.json | 988 B | 12204c14ed09... |
 | https://www2.census.gov/geo/tiger/TIGER2024/AREALM/ | - | - |
-| https://www2.census.gov/geo/tiger/TIGER2024/MIL/tl_2024_us_mil.zip | - | - |
+| https://www2.census.gov/geo/tiger/TIGER2024/MIL/tl_2024_us_mil.zip | 2.8 MB | - |
 | https://www2.census.gov/geo/pdfs/reference/mtfccs2022.pdf | - | - |
 
 ## Quick Start

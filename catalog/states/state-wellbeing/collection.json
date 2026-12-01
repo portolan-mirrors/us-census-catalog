@@ -72,6 +72,12 @@
       "pmtiles:layers": [
         "state-wellbeing"
       ]
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/census/catalog/tiger-2026-substategeo/state/collection.json",
+      "type": "application/json",
+      "title": "us-census-tiger — States and equivalent entities, 2026 (TIGER/Line geometry; join `GEOID` to `geoid`)"
     }
   ],
   "stac_extensions": [

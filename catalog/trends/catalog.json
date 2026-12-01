@@ -30,6 +30,12 @@
       "title": "US Census Demographics — Cloud-Native Mirror"
     },
     {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/census/catalog/catalog.json",
+      "type": "application/json",
+      "title": "us-census-tiger — TIGER/Line 2026 geometry for these GEOIDs, republished unchanged (geomermaids)"
+    },
+    {
       "rel": "child",
       "href": "./county-trends/collection.json",
       "type": "application/json",

@@ -72,6 +72,12 @@
       "pmtiles:layers": [
         "county-housing"
       ]
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/census/catalog/tiger-2026-substategeo/county/collection.json",
+      "type": "application/json",
+      "title": "us-census-tiger — Counties and equivalent entities, 2026 (TIGER/Line geometry; join `GEOID` to `geoid`)"
     }
   ],
   "stac_extensions": [

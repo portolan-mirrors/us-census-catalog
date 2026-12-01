@@ -546,7 +546,7 @@ def finalize_collection(cid: str, checksums: bool = True) -> str:
     up = "../" * depth
     links = [l for l in coll.get("links", [])
              if l.get("rel") not in ("self", "via", "license", "pmtiles",
-                                     "root", "parent")]
+                                     "root", "parent", "related")]
     ensure_link(links, "root", f"{up}catalog.json", "application/json",
                 root_title())
     parent_title = (meta.GROUP_TITLES[meta.GROUP_OF[cid]]
@@ -600,6 +600,15 @@ def finalize_collection(cid: str, checksums: bool = True) -> str:
     ensure_link(links, "alternate", f"{meta.ATLAS}#c={meta.COLL_REL[cid]}",
                 "text/html",
                 "Open in the Census Atlas (catalog explorer app)")
+    # The geometry layer. This catalog carries statistics on cartographic
+    # boundaries; `us-census-tiger` carries TIGER/Line itself. A `related`
+    # link names the layer these GEOIDs key to rather than leaving a client
+    # to find it. `collection_meta.tiger_peer()` owns the mapping, and
+    # `catalog/AGENTS.md` carries the measured row and GEOID differences.
+    peer = meta.tiger_peer(cid)
+    if peer:
+        ensure_link(links, "related", peer["href"], "application/json",
+                    peer["title"])
     coll["links"] = links
 
     # Assets. Source and style assets are rebuilt rather than merged, so a
@@ -798,11 +807,24 @@ def finalize_group(group: str) -> str:
     # last sync on every catalog level, the same date the collections carry.
     cat["updated"] = meta.EXTRACTED + "T00:00:00Z"
     links = [l for l in cat.get("links", [])
-             if l.get("rel") not in ("self", "child", "root", "parent")]
+             if l.get("rel") not in ("self", "child", "root", "parent",
+                                     "related")]
     ensure_link(links, "root", "../catalog.json", "application/json",
                 root_title())
     ensure_link(links, "parent", "../catalog.json", "application/json",
                 root_title())
+    # The geometry layer for this geography. Where every collection in the
+    # group shares one level the link names that layer; where the group
+    # mixes levels (reference, trends) it names the catalog instead.
+    levels = {meta.tiger_level(cid) for cid in meta.GROUPS[group]}
+    peer = meta.tiger_peer(meta.GROUPS[group][0]) if len(levels) == 1 \
+        else None
+    if peer:
+        ensure_link(links, "related", peer["href"], "application/json",
+                    peer["title"])
+    else:
+        ensure_link(links, "related", meta.TIGER_CATALOG,
+                    "application/json", meta.TIGER_CATALOG_TITLE)
     for cid in meta.GROUPS[group]:
         if (CATALOG / meta.COLL_REL[cid] / "collection.json").exists():
             links.append({"rel": "child",
@@ -832,7 +854,12 @@ def finalize_root() -> str:
     # Everything hand-authored in the tracked root — id, title, description,
     # providers, the self/vcs/issues links — stays. Only the children are
     # this script's to own.
-    links = [l for l in cat.get("links", []) if l.get("rel") != "child"]
+    links = [l for l in cat.get("links", [])
+             if l.get("rel") not in ("child", "related")]
+    # The other US Census catalog in the Portolan registry. The two divide
+    # the work: statistics here, TIGER/Line geometry there.
+    ensure_link(links, "related", meta.TIGER_CATALOG, "application/json",
+                meta.TIGER_CATALOG_TITLE)
     children = []
     for group in meta.GROUPS:
         if (CATALOG / group / "catalog.json").exists():

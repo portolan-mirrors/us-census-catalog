@@ -72,6 +72,12 @@
       "pmtiles:layers": [
         "zcta-connectivity"
       ]
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/census/catalog/tiger-2026-nationgeo/zcta520/collection.json",
+      "type": "application/json",
+      "title": "us-census-tiger — 2020 Census ZIP Code Tabulation Areas (ZCTA5), 2026 (TIGER/Line geometry; join `GEOID20` to `geoid`)"
     }
   ],
   "stac_extensions": [
