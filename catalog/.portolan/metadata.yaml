@@ -21,6 +21,20 @@ description: |
   household type and tenure — 100% counts with no margin of error and no
   sampling error, protected instead by the Census Bureau's differential-
   privacy disclosure avoidance system.
+  This is the analysis-ready statistics layer, one of two US Census catalogs
+  in the Portolan registry. The authoritative geometry layer is
+  [us-census-tiger](https://parquetry.geomermaids.com/census/catalog/catalog.json), which republishes the TIGER/Line 2026
+  national GeoPackages layer by layer with their columns unchanged, and adds
+  the 2020 census blocks, a lean ACS set and LODES. Go there for boundaries
+  and area measurement. It also publishes many census layers absent here. Stay
+  here for curated indicators with their error, their 2015–2024 trends and the
+  crosswalks between geography vintages. A collection whose geography has a
+  counterpart there points at it from its STAC document, and the
+  [agent guide](https://data.source.coop/portolan-mirrors/us-census-catalog/AGENTS.md) states the measured row count and
+  GEOID differences between the two.
+  Explore it all interactively — change maps, 2015–2019 / 2020–2024
+  comparison and place search — in the [Census Atlas](https://portolan-mirrors.github.io/us-census-catalog/), the
+  catalog's own map explorer.
   [data.census.gov](https://data.census.gov/) is authoritative; this is a mirror, and
   every collection links the exact upstream census.gov files it was built
   from.

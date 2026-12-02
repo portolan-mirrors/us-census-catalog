@@ -42,7 +42,7 @@ This is a mirror — [data.census.gov](https://data.census.gov/) is authoritativ
 | ./urban-areas.parquet | 77.1 MB | 1220826addc0... |
 | ./thumbnail.png | 29.0 KB | 1220ab0eff7b... |
 | ./styles/default.json | 1.8 KB | 12200432de81... |
-| https://www2.census.gov/geo/tiger/TIGER2024/UAC20/tl_2024_us_uac20.zip | - | - |
+| https://www2.census.gov/geo/tiger/TIGER2024/UAC20/tl_2024_us_uac20.zip | 70.3 MB | - |
 | https://www2.census.gov/geo/pdfs/reference/mtfccs2022.pdf | - | - |
 
 ## Quick Start

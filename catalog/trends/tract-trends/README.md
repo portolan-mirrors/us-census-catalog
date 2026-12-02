@@ -108,32 +108,32 @@ The period with no legitimate figure carries NULL, never an apportioned or carri
 | ./tract-trends.pmtiles | 307.8 MB | 122023df481f... |
 | ./styles/default.json | 2.0 KB | 122049cee643... |
 | https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01002.dat | 25.4 MB | 122004784637... |
-| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b01002.dat | - | - |
+| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b01002.dat | 23.6 MB | 12205dbd7502... |
 | https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat | 17.5 MB | 122038d1a992... |
-| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b01003.dat | - | - |
+| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b01003.dat | 16.4 MB | 122070e30fd7... |
 | https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b03002.dat | 79.4 MB | 1220ef1a9310... |
-| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b03002.dat | - | - |
+| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b03002.dat | 72.6 MB | 1220468e994c... |
 | https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b15003.dat | 88.0 MB | 1220d0c8609e... |
-| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b15003.dat | - | - |
+| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b15003.dat | 82.5 MB | 1220cab47107... |
 | https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat | 17.1 MB | 1220b25a176b... |
-| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b19013.dat | - | - |
+| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b19013.dat | 15.7 MB | 1220623266bf... |
 | https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19301.dat | 16.3 MB | 12209fc107e9... |
-| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b19301.dat | - | - |
+| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b19301.dat | 15.2 MB | 12208c5b6026... |
 | https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23025.dat | 38.1 MB | 1220264a5bd9... |
-| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b23025.dat | - | - |
+| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b23025.dat | 35.6 MB | 122003caf2ab... |
 | https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat | 25.7 MB | 122068e963e1... |
-| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b25003.dat | - | - |
+| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b25003.dat | 23.9 MB | 1220d416222d... |
 | https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat | 16.5 MB | 1220b36e6dc1... |
-| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b25064.dat | - | - |
+| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b25064.dat | 14.8 MB | 122023178fb8... |
 | https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25077.dat | 17.6 MB | 122089eb2153... |
-| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b25077.dat | - | - |
+| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b25077.dat | 16.2 MB | 12204e57bc39... |
 | https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c17002.dat | 40.1 MB | 1220dc3dc675... |
-| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-c17002.dat | - | - |
+| https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-c17002.dat | 37.9 MB | 1220d779a757... |
 | https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20245YR_Table_Shells.txt | 5.4 MB | 12205b46f4af... |
 | https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/ACS2019_Table_Shells.csv | - | - |
 | https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_tract_500k.zip | 55.2 MB | 1220abdf8bda... |
-| https://data.source.coop/portolan-mirrors/us-census-catalog/reference/crosswalks/t10t20-tract.parquet | - | - |
-| https://data.source.coop/portolan-mirrors/us-census-catalog/blocks/state_fips=*/*.parquet | - | - |
+| https://data.source.coop/portolan-mirrors/us-census-catalog/reference/crosswalks/t10t20-tract.parquet | 158.1 MB | 1220333194c8... |
+| https://data.source.coop/portolan-mirrors/us-census-catalog/blocks/collection.json | - | - |
 | https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html | - | - |
 | https://www.census.gov/programs-surveys/acs/library/handbooks/general.html | - | - |
 | https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/MultiyearACSAccuracyofData2024.pdf | 378.9 KB | 12204d325820... |

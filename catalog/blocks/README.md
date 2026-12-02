@@ -62,7 +62,6 @@ This is a mirror — [data.census.gov](https://data.census.gov/) is authoritativ
 
 | File | Size | Checksum |
 |------|------|----------|
-| ./state_fips=*/*.parquet | - | - |
 | ./items.parquet | 82.8 KB | 122044b9f849... |
 | ./thumbnail.png | 87.9 KB | 122015b68f91... |
 | ./blocks.pmtiles | 6.6 GB | 12202a415c37... |
@@ -134,7 +133,7 @@ This is a mirror — [data.census.gov](https://data.census.gov/) is authoritativ
 ```python
 import geopandas as gpd
 
-gdf = gpd.read_parquet("./state_fips=*/*.parquet")
+gdf = gpd.read_parquet("./items.parquet")
 print(gdf.head())
 ```
 

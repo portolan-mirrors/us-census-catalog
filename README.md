@@ -33,6 +33,46 @@ mirroring United States Census Bureau demographics as cloud-native
   [data.census.gov](https://data.census.gov/) is authoritative, and every
   collection links the exact upstream files it was built from
 
+## Scope: statistics here, TIGER/Line geometry there
+
+Two US Census catalogs sit in the Portolan registry, and they divide the work.
+
+**This one is the analysis-ready statistics layer.** Curated ACS indicators
+with their margins of error and reliability columns, 2020 Decennial counts,
+2015–2019 → 2020–2024 trends, and the rel2020 crosswalks between geography
+vintages. The geometry under its ACS collections is the Census Bureau's
+cartographic boundary files: shoreline-clipped, simplified for mapping,
+EPSG:4326. The block collection uses TIGER/Line 2024 `TABBLOCK20` instead,
+because the Bureau publishes no cartographic edition for blocks.
+
+**[`us-census-tiger`](https://parquetry.geomermaids.com/census/catalog/catalog.json)
+(geomermaids) is the authoritative geometry layer.** The TIGER/Line 2026
+national GeoPackages republished layer by layer with their columns and codes
+unchanged, NAD83 (EPSG:4269), plus the 2020 census blocks with H3 counts, a
+lean ACS set and LODES 2024.
+
+Go there for boundaries and area measurement. It also publishes census layers
+absent here:
+
+- county subdivisions and consolidated cities;
+- metropolitan, micropolitan and combined statistical areas;
+- state legislative districts;
+- school districts;
+- tribal geographies;
+- LODES commute flows.
+
+Stay here for curated indicators with their error, the trends and the
+crosswalks. This catalog does not copy TIGER/Line.
+
+A collection whose geography has a counterpart there points at it from its
+STAC document, with a `rel: related` link. The catalog guide's
+[geometry-layer section](catalog/AGENTS.md#the-geometry-layer-us-census-tiger)
+maps each geography to its counterpart and states the measured row count and
+GEOID differences — which GEOIDs differ, and why. One trap it names bears
+restating: the congressional districts in this catalog are Congress 119 and
+TIGER's `cd120` layer is Congress 120. A GEOID is a state FIPS code plus a
+district number. The GEOID sets agree and the join succeeds anyway.
+
 ## Quick start
 
 No download, no API key, no sign-up — DuckDB range-reads the columns it needs

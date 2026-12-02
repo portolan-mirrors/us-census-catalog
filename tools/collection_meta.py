@@ -295,6 +295,94 @@ LEVEL_PLURAL = {
 }
 
 # --------------------------------------------------------------------------
+# The geometry layer: geomermaids `us-census-tiger`
+# --------------------------------------------------------------------------
+# The Portolan registry holds two US Census catalogs, and they divide the
+# work. This one is the statistics layer: curated ACS indicators with their
+# margins of error, 2020 Decennial counts, trends and crosswalks, on
+# cartographic boundaries. `us-census-tiger` is the geometry layer: the
+# TIGER/Line 2026 national GeoPackages republished layer by layer with their
+# columns unchanged, plus the 2020 blocks, a lean ACS set and LODES.
+#
+# A collection with a counterpart there gets a STAC `related` link to it, so a
+# client that needs authoritative geometry has the URL without searching the
+# registry again. `make_stac.py` writes those links from `tiger_peer()`, which
+# returns None for the two kinds of collection with no counterpart.
+#
+# Row counts and GEOID set differences are measured, not assumed. The
+# measurements and the queries that produced them are in catalog/AGENTS.md.
+TIGER_CATALOG = "https://parquetry.geomermaids.com/census/catalog/catalog.json"
+TIGER_BROWSE = "https://parquetry.geomermaids.com/census/catalog"
+TIGER_CATALOG_TITLE = ("us-census-tiger — TIGER/Line 2026 geometry for these "
+                       "GEOIDs, republished unchanged (geomermaids)")
+
+# Geography level -> (sub-catalog, collection id, title, join column).
+# The join column is the peer's; ours is always `geoid`.
+TIGER_LAYER = {
+    "state": ("tiger-2026-substategeo", "state",
+              "States and equivalent entities, 2026", "GEOID"),
+    "county": ("tiger-2026-substategeo", "county",
+               "Counties and equivalent entities, 2026", "GEOID"),
+    "tract": ("tiger-2026-substategeo", "tract",
+              "Census tracts, 2026", "GEOID"),
+    "bg": ("tiger-2026-substategeo", "bg",
+           "Census block groups, 2026", "GEOID"),
+    "place": ("tiger-2026-substategeo", "place",
+              "Places: incorporated places and census designated places, "
+              "2026", "GEOID"),
+    "zcta": ("tiger-2026-nationgeo", "zcta520",
+             "2020 Census ZIP Code Tabulation Areas (ZCTA5), 2026",
+             "GEOID20"),
+    "cd": ("tiger-2026-legislative", "cd120",
+           "Congressional Districts (120th Congress), 2026", "GEOID"),
+    "block": ("tiger-2020-block", "tabblock20",
+              "2020 Census tabulation blocks, with population and housing "
+              "units", "GEOID20"),
+    "ua": ("tiger-2026-nationgeo", "uac20",
+           "2020 Census urban areas, 2026", "GEOID20"),
+}
+
+# Levels for the collections that carry no ACS level of their own. The
+# crosswalk and landmark collections are absent on purpose: `us-census-tiger`
+# republishes neither the rel2020 relationship files nor the TIGER landmark
+# layers, so there is nothing to link them to.
+TIGER_LEVEL_EXTRA = {
+    "urban-areas": "ua",
+    "county-trends": "county",
+    "state-trends": "state",
+    "tract-trends": "tract",
+}
+
+
+def tiger_level(cid: str) -> str | None:
+    """The geography level a collection shares with `us-census-tiger`."""
+    if cid in TIGER_LEVEL_EXTRA:
+        return TIGER_LEVEL_EXTRA[cid]
+    level = LEVEL_OF.get(cid) or DHC_LEVEL_OF.get(cid)
+    return level if level in TIGER_LAYER else None
+
+
+def tiger_peer(cid: str) -> dict | None:
+    """The `us-census-tiger` layer this collection's GEOIDs key to.
+
+    None for a collection with no counterpart there. The title states the
+    join, because a `related` link with a bare layer name does not tell a
+    client what to do with it.
+    """
+    level = tiger_level(cid)
+    if level is None:
+        return None
+    sub, peer, title, key = TIGER_LAYER[level]
+    return {
+        "href": f"{TIGER_BROWSE}/{sub}/{peer}/collection.json",
+        "title": f"us-census-tiger — {title} (TIGER/Line geometry; "
+                 f"join `{key}` to `geoid`)",
+        "level": level,
+        "key": key,
+    }
+
+
+# --------------------------------------------------------------------------
 # Titles
 # --------------------------------------------------------------------------
 
@@ -3523,6 +3611,17 @@ description: |
   household type and tenure — 100% counts with no margin of error and no
   sampling error, protected instead by the Census Bureau's differential-
   privacy disclosure avoidance system.
+  This is the analysis-ready statistics layer, one of two US Census catalogs
+  in the Portolan registry. The authoritative geometry layer is
+  [us-census-tiger]({TIGER_CATALOG}), which republishes the TIGER/Line 2026
+  national GeoPackages layer by layer with their columns unchanged, and adds
+  the 2020 census blocks, a lean ACS set and LODES. Go there for boundaries
+  and area measurement. It also publishes many census layers absent here. Stay
+  here for curated indicators with their error, their 2015–2024 trends and the
+  crosswalks between geography vintages. A collection whose geography has a
+  counterpart there points at it from its STAC document, and the
+  [agent guide]({PUBLIC_BASE}/AGENTS.md) states the measured row count and
+  GEOID differences between the two.
   Explore it all interactively — change maps, 2015–2019 / 2020–2024
   comparison and place search — in the [Census Atlas]({ATLAS}), the
   catalog's own map explorer.

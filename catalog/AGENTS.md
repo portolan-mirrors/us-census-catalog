@@ -104,6 +104,191 @@ Three geographies break the prefix rule, and each breaks it differently:
   `substr(geoid, 1, 2)` reaches `states`, and relating a district to the
   tracts inside it is spatial.
 
+## The geometry layer: `us-census-tiger`
+
+Two US Census catalogs sit in the Portolan registry, and they divide the work.
+
+- **This catalog is the statistics layer.** Curated ACS 2020–2024 indicators
+  with their margins of error and reliability columns, 2020 Decennial counts,
+  2015–2019 → 2020–2024 trends, and the rel2020 crosswalks between geography
+  vintages. The geometry under its ACS collections is the Census Bureau's
+  **cartographic boundary files**: shoreline-clipped, simplified for mapping,
+  EPSG:4326. [blocks](blocks/AGENTS.md) differs: it uses TIGER/Line 2024
+  `TABBLOCK20` reprojected to EPSG:4326, because the Bureau publishes no
+  cartographic edition for blocks. The [reference](reference/AGENTS.md) group
+  differs too, and keeps TIGER's own NAD83 (EPSG:4269).
+- **[`us-census-tiger`](https://parquetry.geomermaids.com/census/catalog/catalog.json)
+  (geomermaids) is the geometry layer.** The TIGER/Line 2026 national
+  GeoPackages republished layer by layer with their columns and codes
+  unchanged, NAD83 (EPSG:4269), plus the 2020 census blocks, a lean ACS set
+  and LODES 2024.
+
+Go to that catalog for boundaries and area measurement. It also publishes
+census layers absent here:
+
+- county subdivisions and consolidated cities;
+- metropolitan, micropolitan and combined statistical areas;
+- state legislative districts;
+- school districts;
+- tribal geographies;
+- LODES commute flows.
+
+Stay here for curated indicators with their error, the trends and the
+crosswalks. No collection here republishes a TIGER/Line layer unchanged, and
+no table there propagates sampling error the way these collections do.
+
+A collection whose geography has a counterpart there points at it from its
+STAC document, with a `rel: related` link, so a client need not guess which
+layer that is. The crosswalk and landmark collections have no such link,
+because they have no counterpart.
+
+### Which layer each geography keys to
+
+| this catalog | `us-census-tiger` layer | its join column | its vintage |
+|---|---|---|---|
+| [states](states/AGENTS.md) | `tiger-2026-substategeo/state` | `GEOID` | TIGER/Line 2026 |
+| [counties](counties/AGENTS.md) | `tiger-2026-substategeo/county` | `GEOID` | TIGER/Line 2026 |
+| [tracts](tracts/AGENTS.md) | `tiger-2026-substategeo/tract` | `GEOID` | TIGER/Line 2026 |
+| [block groups](block-groups/AGENTS.md) | `tiger-2026-substategeo/bg` | `GEOID` | TIGER/Line 2026 |
+| [places](places/AGENTS.md) | `tiger-2026-substategeo/place` | `GEOID` | TIGER/Line 2026 |
+| [ZCTAs](zctas/AGENTS.md) | `tiger-2026-nationgeo/zcta520` | `GEOID20` | TIGER/Line 2026, 2020 ZCTAs |
+| [congressional districts](congressional-districts/AGENTS.md) | `tiger-2026-legislative/cd120` | `GEOID` | TIGER/Line 2026, **Congress 120** |
+| [blocks](blocks/AGENTS.md) | `tiger-2020-block/tabblock20` | `GEOID20` | 2020 tabulation blocks |
+| [reference/urban-areas](reference/urban-areas/AGENTS.md) | `tiger-2026-nationgeo/uac20` | `GEOID20` | TIGER/Line 2026, 2020 urban areas |
+| [trends](trends/catalog.json) | the county, state and tract layers listed here | `GEOID` | TIGER/Line 2026 |
+
+Our column is `geoid` in each collection. `us-census-tiger` republishes
+neither the rel2020 relationship files nor the TIGER landmark layers, so
+`crosswalks`, `landmarks-area` and `landmarks-point` in
+[reference](reference/AGENTS.md) have no counterpart there.
+
+A layer URL is
+`https://parquetry.geomermaids.com/census/catalog/<sub-catalog>/<layer>/collection.json`.
+The join, for counties:
+
+```sql
+INSTALL httpfs; LOAD httpfs;
+SELECT c.geoid, c.name, c.median_hh_income, t.ALAND
+FROM 'https://data.source.coop/portolan-mirrors/us-census-catalog/counties/counties.parquet' c
+JOIN 'https://parquetry.geomermaids.com/census/tiger/2026/substategeo/county.parquet' t
+  ON t.GEOID = c.geoid
+WHERE c.geoid = '26163';
+```
+
+### Vintage alignment, measured
+
+Row counts and GEOID sets, measured against both catalogs' published parquet
+with DuckDB 1.4.1 on **2026-12-01**. "only here" and "only in TIGER" are the
+`EXCEPT` of the two GEOID sets in each direction.
+
+| geography | rows here | rows in TIGER | only here | only in TIGER |
+|---|---|---|---|---|
+| states | 56 | 56 | 0 | 0 |
+| counties | 3,235 | 3,235 | 0 | 0 |
+| ZCTAs | 33,791 | 33,791 | 0 | 0 |
+| urban areas | 2,644 | 2,644 | 0 | 0 |
+| tracts | 85,184 | 85,529 | 0 | 345 |
+| block groups | 242,298 | 242,748 | 0 | 450 |
+| congressional districts | 441 | 444 | 0 | 3 |
+| places | 32,612 | 32,642 | 26 | 56 |
+
+Where the sets differ, and why:
+
+- **States, counties, ZCTAs and urban areas agree exactly.** No GEOID sits on
+  one side only, so the join is total in both directions. Connecticut's
+  county equivalents are the 9 planning regions (`09110`–`09190`) in both.
+- **Tracts and block groups here are a strict subset.** Of the 345 extra
+  TIGER tracts, 344 are **water tracts** with a `TRACTCE` of `99xx`, which the
+  cartographic boundary files omit. The remaining one is `12057980100` in
+  Hillsborough County, Florida (`ALAND` 507,364 m² against `AWATER`
+  16,127,412 m²). Of the 450 extra TIGER block groups, 344 sit in those water
+  tracts, 105 more hold `BLKGRPCE = '0'` in a land tract, and the last is
+  `120579801001` in that Florida tract.
+- **Congressional districts here are a strict subset.** The 3 extra TIGER
+  rows are `09ZZ`, `17ZZ` and `33ZZ`, named "Congressional Districts not
+  defined", each with `ALAND = 0`.
+- **Places differ in both directions.** The vintages are two years apart, and
+  places are created, renamed, renumbered and retired continuously. Five of
+  the 26 here that TIGER 2026 omits are military CDPs renamed and recoded in
+  between, and both codes were read from the two files: Fort Rucker `0127640`
+  → Fort Novosel `0127604`, Fort Polk North `2226746` → Fort Johnson North
+  `2226674`, Fort Polk South `2226757` → Fort Johnson South `2226676`, Fort
+  Hood `4826736` → Fort Cavazos `4826666`, Fort Lee `5129152` → Fort
+  Gregg-Adams `5129098`. The rest, in both directions, are places
+  incorporated, disincorporated or renumbered between the two vintages.
+
+**The congressional districts are a different Congress, and the join does not
+say so.** This catalog publishes Congress 119 (`cb_2024_us_cd119_500k`);
+`cd120` publishes Congress 120 (`CDSESSN = '120'`, read from the file). A
+GEOID is a state FIPS code plus a district number. The GEOID sets agree
+exactly and the join succeeds. It then returns a boundary from a later
+redistricting for any state that redistricted in between. Do not map these
+estimates on `cd120` geometry. Neither catalog can detect the mismatch,
+because it lies in what the GEOID means rather than in whether it matches.
+
+**Geometry is not interchangeable even where the keys agree.** Ours is
+cartographic: clipped to the shoreline, simplified, EPSG:4326. Theirs is
+TIGER/Line: unclipped out to the 3-mile limit, full resolution, EPSG:4269.
+Areas and point-in-polygon answers differ between them near a coast. `aland_sqkm` here comes from the boundary file's own `ALAND` field
+rather than from the polygon, so it stays comparable to TIGER's `ALAND`.
+
+### Their ACS tables, next to ours
+
+`us-census-tiger` also publishes its own lean ACS 2020–2024 set. It holds 33
+indicators, each with its margin. That is 70 columns at county level, read
+from its `table:columns`. It comes both as a table and as a copy joined to
+the outlines. The wide tables here hold 135 columns. Measured the same day:
+
+| geography | rows here | rows in their ACS table | only here | only there |
+|---|---|---|---|---|
+| states | 56 | 52 | 4 | 0 |
+| counties | 3,235 | 3,222 | 13 | 0 |
+| ZCTAs | 33,791 | 33,772 | 19 | 0 |
+| places | 32,612 | 32,330 | 282 | 0 |
+| tracts | 85,184 | 85,382 | 140 | 338 |
+| block groups | 242,298 | 242,297 | 444 | 443 |
+
+At every geography the difference has the same three parts:
+
+- **This catalog keeps the island areas with NULL values; theirs drops them.**
+  American Samoa (`60`), Guam (`66`), the Northern Mariana Islands (`69`) and
+  the U.S. Virgin Islands (`78`) have cartographic boundaries and no ACS
+  5-year estimates. That accounts for the whole county difference — exactly
+  13 county equivalents, 5 + 1 + 4 + 3 — and the whole state difference, and
+  279 of the 282 places, 126 of the 140 tracts and 405 of the 444 block
+  groups. Here those rows publish with geometry and NULL estimates rather
+  than being dropped, so a row count is not a count of rows with data.
+- **Their tables include water tracts and block groups; this catalog does
+  not.** 337 of the 338 tracts and 337 of the 443 block groups they have and
+  we do not are `99xx` water geographies. That follows from their keying on
+  TIGER/Line rather than on the cartographic files.
+- **The rest is the two-year boundary gap**, almost all of it in Suffolk
+  County, New York (`36103`): 14 tracts and 39 block groups here are absent
+  there. Those rows hold NULL estimates here too.
+
+The 19 extra ZCTAs here are Puerto Rico and island-area ZCTAs plus `11717`
+and `11798`. All 19 have a NULL `population` here, so none of them is a
+missing estimate.
+
+The 13 county equivalents, which is the difference the issue behind this
+section started from:
+
+```sql
+INSTALL httpfs; LOAD httpfs;
+SELECT geoid, name, population
+FROM 'https://data.source.coop/portolan-mirrors/us-census-catalog/counties/counties.parquet'
+WHERE geoid NOT IN (
+  SELECT GEOID FROM 'https://parquetry.geomermaids.com/census/acs/2024/county.parquet')
+ORDER BY geoid;
+```
+
+→ 13 rows, `60010` … `78030`, every `population` NULL.
+
+So: join to `us-census-tiger` for geometry, and read its ACS tables when 33
+indicators are enough and the island areas do not matter. Stay here when the
+question needs the full 135-column set, the reliability columns, the trends,
+the crosswalks, or a row for every geography the Bureau draws.
+
 ## Quirks that produce silently wrong answers
 
 - ACS margins of error are published at the **90% confidence level**. To sum

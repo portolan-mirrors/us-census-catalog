@@ -36,6 +36,31 @@ area, point or landmark ID, not a census tabulation geography. Join through
   vintage to TIGER2024); see each collection's `doc-mtfcc` source asset.
 - `crosswalks` has no PMTiles — there is no geometry to tile.
 
+## The geometry layer: `us-census-tiger`
+
+The authoritative boundaries for these GEOIDs come from the other US Census
+catalog in the Portolan registry,
+[`us-census-tiger`](https://parquetry.geomermaids.com/census/catalog/catalog.json)
+(geomermaids). This geography's counterpart there is
+[`tiger-2026-nationgeo/uac20`](https://parquetry.geomermaids.com/census/catalog/tiger-2026-nationgeo/uac20/collection.json):
+TIGER/Line 2026, columns unchanged, NAD83 (EPSG:4269). Join its `GEOID20` to
+`geoid` here.
+
+**2,644** rows here, **2,644** rows there. That is `urban-areas` against
+TIGER's `uac20`, and the two GEOID sets are **identical** (measured
+2026-12-01, DuckDB 1.4.1). Both keep NAD83, so unlike the ACS groups there is
+no CRS step between them. `crosswalks`, `landmarks-area` and `landmarks-point`
+have no counterpart there at all, because `us-census-tiger` republishes
+neither the rel2020 relationship files nor the TIGER landmark layers. For
+those three this catalog is the only cloud-native copy in the registry.
+
+Go to TIGER for boundaries and for area measurement. The geometry here is
+cartographic — shoreline-clipped, simplified, EPSG:4326 — and the two give
+different answers near a coast. The catalog guide's [geometry-layer
+section](../AGENTS.md#the-geometry-layer-us-census-tiger) compares the row
+counts and GEOID sets at each geography, and against that catalog's own lean
+ACS tables.
+
 ## Tested queries
 
 1. Confirm no two spatial collections share a `geoid` namespace (sampled):

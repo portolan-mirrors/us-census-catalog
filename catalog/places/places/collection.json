@@ -78,6 +78,12 @@
       "pmtiles:layers": [
         "places"
       ]
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/census/catalog/tiger-2026-substategeo/place/collection.json",
+      "type": "application/json",
+      "title": "us-census-tiger — Places: incorporated places and census designated places, 2026 (TIGER/Line geometry; join `GEOID` to `geoid`)"
     }
   ],
   "stac_extensions": [

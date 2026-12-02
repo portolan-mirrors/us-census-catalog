@@ -384,6 +384,12 @@
       "pmtiles:layers": [
         "blocks"
       ]
+    },
+    {
+      "rel": "related",
+      "href": "https://parquetry.geomermaids.com/census/catalog/tiger-2020-block/tabblock20/collection.json",
+      "type": "application/json",
+      "title": "us-census-tiger — 2020 Census tabulation blocks, with population and housing units (TIGER/Line geometry; join `GEOID20` to `geoid`)"
     }
   ],
   "stac_extensions": [
