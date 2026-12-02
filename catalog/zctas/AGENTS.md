@@ -282,8 +282,9 @@ TIGER/Line 2026, columns unchanged, NAD83 (EPSG:4269). Join its `GEOID20` to
 **33,791** rows here, **33,791** rows there. The two GEOID sets are
 **identical**: no GEOID sits on one side only (measured 2026-12-01, DuckDB
 1.4.1). Both hold the 2020 ZCTAs. This catalog uses GENZ2020, the only
-cartographic ZCTA edition, and TIGER 2026 still republishes the 2020 vintage,
-so the sets agree exactly. That catalog's own ACS ZCTA table has **33,772**.
+cartographic ZCTA edition the Bureau publishes. TIGER 2026 still republishes
+that same 2020 vintage. One vintage on both sides is what makes the sets agree
+exactly. That catalog's own ACS ZCTA table has **33,772**.
 The 19 it drops are Puerto Rico and island-area ZCTAs plus `11717` and
 `11798`, and all 19 have a NULL `population` here too, so none of them is a
 missing estimate.

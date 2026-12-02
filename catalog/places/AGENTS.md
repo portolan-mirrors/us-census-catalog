@@ -349,11 +349,11 @@ TIGER/Line 2026, columns unchanged, NAD83 (EPSG:4269). Join its `GEOID` to
 GEOID sets differ **in both directions**: **26** here are not there and **56**
 there are not here (measured 2026-12-01, DuckDB 1.4.1). The vintages are two
 years apart, and places are created, renamed, renumbered and retired
-continuously. Five of the 26 are military CDPs renamed and recoded in between,
-with both codes read from the two files: Fort Rucker `0127640` → Fort Novosel
-`0127604`, Fort Hood `4826736` → Fort Cavazos `4826666`, and three more. So
-neither join is total. Check for unmatched rows, and do not read a place GEOID
-as stable across vintages.
+continuously. Five of the 26 are military CDPs renamed and recoded in between.
+Both codes were read from the two files. Fort Rucker `0127640` became Fort
+Novosel `0127604`; Fort Hood `4826736` became Fort Cavazos `4826666`; three
+more changed the same way. So neither join is total. Check for unmatched
+rows, and do not read a place GEOID as stable across vintages.
 
 Go to TIGER for boundaries and for area measurement. The geometry here is
 cartographic — shoreline-clipped, simplified, EPSG:4326 — and the two give

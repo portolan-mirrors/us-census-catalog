@@ -234,10 +234,10 @@ rather than from the polygon, so it stays comparable to TIGER's `ALAND`.
 
 ### Their ACS tables, next to ours
 
-`us-census-tiger` also publishes its own lean ACS 2020–2024 set: 33
-indicators each with its margin, 70 columns in all at county level (read from
-its `table:columns`), as a table and as a copy joined to the outlines. The
-wide tables here hold 135 columns. Measured the same day:
+`us-census-tiger` also publishes its own lean ACS 2020–2024 set. It holds 33
+indicators, each with its margin. That is 70 columns at county level, read
+from its `table:columns`. It comes both as a table and as a copy joined to
+the outlines. The wide tables here hold 135 columns. Measured the same day:
 
 | geography | rows here | rows in their ACS table | only here | only there |
 |---|---|---|---|---|

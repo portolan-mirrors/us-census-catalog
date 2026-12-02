@@ -3615,9 +3615,9 @@ description: |
   in the Portolan registry. The authoritative geometry layer is
   [us-census-tiger]({TIGER_CATALOG}), which republishes the TIGER/Line 2026
   national GeoPackages layer by layer with their columns unchanged, and adds
-  the 2020 census blocks, a lean ACS set and LODES. Go there for boundaries,
-  for area measurement, and for the many census layers absent here. Stay here
-  for curated indicators with their error, their 2015–2024 trends and the
+  the 2020 census blocks, a lean ACS set and LODES. Go there for boundaries
+  and area measurement. It also publishes many census layers absent here. Stay
+  here for curated indicators with their error, their 2015–2024 trends and the
   crosswalks between geography vintages. A collection whose geography has a
   counterpart there points at it from its STAC document, and the
   [agent guide]({PUBLIC_BASE}/AGENTS.md) states the measured row count and
